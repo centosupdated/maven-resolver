@@ -3,12 +3,15 @@
 Name:           maven-resolver
 Epoch:          1
 Version:        1.6.1
-Release:        7%{?dist}
+Release:        9%{?dist}
 License:        ASL 2.0
 Summary:        Apache Maven Artifact Resolver library
 URL:            https://maven.apache.org/resolver/
-Source0:        https://archive.apache.org/dist/maven/resolver/%{name}-%{version}-source-release.zip
 BuildArch:      noarch
+
+Source0:        https://archive.apache.org/dist/maven/resolver/%{name}-%{version}-source-release.zip
+
+Patch0:         0001-Remove-use-of-deprecated-SHA-1-and-MD5-algorithms.patch
 
 BuildRequires:  maven-local-openjdk8
 %if %{with bootstrap}
@@ -64,6 +67,7 @@ artifact transports and artifact resolution.
 
 %prep
 %setup -q
+%patch0 -p1
 
 %pom_remove_plugin -r :bnd-maven-plugin
 
@@ -113,6 +117,12 @@ done
 %license LICENSE NOTICE
 
 %changelog
+* Sun Nov 14 2021 Mikolaj Izdebski <mizdebsk@redhat.com> - 1:1.6.1-9
+- Rebuild with no changes
+
+* Fri Nov 12 2021 Mikolaj Izdebski <mizdebsk@redhat.com> - 1:1.6.1-8
+- Remove use of deprecated SHA-1 and MD5 algorithms
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1:1.6.1-7
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
